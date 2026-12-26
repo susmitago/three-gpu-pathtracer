@@ -8,7 +8,7 @@
 - Cameras, lights and textures such as `PhysicalCamera`, `EquirectCamera`, `ShapedAreaLight` and `GradientEquirectTexture` are imported from `three-gpu-pathtracer`, not `/webgpu`.
 - Call `setScene( scene, camera )` once, then `renderSample()` every frame. After later changes call the matching update function rather than `setScene` again: `updateCamera`, `updateMaterials`, `updateTransforms`, `updateEnvironment` or `updateLights`. Changed geometry needs `setScene`.
 - For large scenes, call `setBVHWorker( GenerateMeshBVHWorker )` with the worker from `three-mesh-bvh/worker` before `setScene` so the page isn't blocked.
-- The adaptive frame budget, on by default, needs a renderer created with `trackTimestamp: true`.
+- three.js r188 or newer is required. The renderer needs no options for the adaptive frame budget, which is on by default.
 - Only `MeshStandardMaterial` and `MeshPhysicalMaterial` are supported.
 
 ## Basic use
@@ -17,7 +17,7 @@
 import * as THREE from 'three/webgpu';
 import { WebGPUPathTracer } from 'three-gpu-pathtracer/webgpu';
 
-const renderer = new THREE.WebGPURenderer( { trackTimestamp: true } );
+const renderer = new THREE.WebGPURenderer();
 await renderer.init();
 
 const pathTracer = new WebGPUPathTracer( renderer );
@@ -38,7 +38,7 @@ animate();
 
 ## Denoising
 
-- `OIDNDenoiser` runs Open Image Denoise once the render stops, so set `maxSamples` above zero. The app provides `initUNetFromURL` from `oidn-webgpu` and the network weights from the oidn-weights repository: `pathTracer.setDenoiser( new OIDNDenoiser( { initUNetFromURL, auxWeightsUrl } ) )`.
+- `OIDNDenoiser` runs Open Image Denoise once the render stops, so set `maxSamples` above zero. The app provides `loadDenoiser` from `oidn-webgpu` 0.7.1 or newer and the network weights from the oidn-weights repository: `pathTracer.setDenoiser( new OIDNDenoiser( { loadDenoiser, auxWeightsUrl } ) )`.
 
 ## Docs
 
